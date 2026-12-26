@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://superresolution-online.github.io/image-dpi-and-upscaling-guide/sitemap.xml
