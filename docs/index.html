@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image DPI &amp; Neural Upscaling Handbook — Open Print Resolution Guide</title>
+  <meta name="description" content="Open-source print DPI calculator, zero-dependency CLI image inspector, and technical guides for 4K/8K neural upscaling and realistic AI texture recovery." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://superresolution-online.github.io/image-dpi-and-upscaling-guide/" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./">Image DPI &amp; Upscaling Guide</a>
+      <nav>
+        <a class="active" href="./">Calculator</a>
+        <a href="./4k-upscaling-and-print-dpi.html">4K &amp; Print DPI</a>
+        <a href="./fixing-ai-image-plastic-skin.html">AI Texture Recovery</a>
+        <a href="./es-quitar-aspecto-plastico-ia.html">ES</a>
+        <a href="./de-4k-bilder-druckfertig-skalieren.html">DE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">Open-Source Engineering Handbook · MIT</span>
+    <h1>Real Print DPI, Compression Audits &amp; Neural Upscaling</h1>
+    <p class="lead">
+      Practical pixel math, a zero-dependency Node.js header inspector, and real before/after benchmarks for preparing low-resolution web photos and AI-generated images for 4K displays and gallery prints.
+    </p>
+
+    <section class="card" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" style="margin-top:0">Interactive Print DPI &amp; Upscale Multiplier Calculator</h2>
+      <div class="calc-form">
+        <label>
+          Source Width (px)
+          <input id="w" type="number" min="64" max="20000" value="1024" />
+        </label>
+        <label>
+          Source Height (px)
+          <input id="h" type="number" min="64" max="20000" value="1024" />
+        </label>
+        <label>
+          Target Print Long Edge (in)
+          <input id="tw" type="number" min="2" max="120" value="16" />
+        </label>
+        <label>
+          Target Print DPI
+          <select id="dpi">
+            <option value="300" selected>300 DPI (Gallery / Close-Up)</option>
+            <option value="200">200 DPI (Standard Poster)</option>
+            <option value="150">150 DPI (Wall Canvas)</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-out" id="calc-out"></div>
+    </section>
+
+    <h2>Technical Field Guides</h2>
+    <div class="grid-2">
+      <article class="card" style="margin:0">
+        <span class="badge">English · Print &amp; 4K</span>
+        <h3 style="margin-top:4px"><a href="./4k-upscaling-and-print-dpi.html">Why Naive Bicubic 4K Upscaling Fails — And How to Prepare Print-Ready Files</a></h3>
+        <p style="margin-bottom:0;color:var(--muted)">Covers Nyquist frequency loss, JPEG chroma artifacts, viewing-distance DPI thresholds, and neural super-resolution workflows.</p>
+      </article>
+      <article class="card" style="margin:0">
+        <span class="badge">English · Portrait Realism</span>
+        <h3 style="margin-top:4px"><a href="./fixing-ai-image-plastic-skin.html">Fixing Waxy, Plastic Skin in AI-Generated Portraits Without Over-Sharpening</a></h3>
+        <p style="margin-bottom:0;color:var(--muted)">Explains diffusion mid-frequency roll-off and camera-authentic micro-texture reconstruction for natural skin and fabrics.</p>
+      </article>
+      <article class="card" style="margin:0">
+        <span class="badge">Español · Postproducción IA</span>
+        <h3 style="margin-top:4px"><a href="./es-quitar-aspecto-plastico-ia.html">Cómo eliminar el aspecto plástico de fotos generadas con IA</a></h3>
+        <p style="margin-bottom:0;color:var(--muted)">Guía técnica para recuperar poros naturales, grano fotográfico real y nitidez limpia antes de publicar o imprimir.</p>
+      </article>
+      <article class="card" style="margin:0">
+        <span class="badge">Deutsch · Druckvorstufe</span>
+        <h3 style="margin-top:4px"><a href="./de-4k-bilder-druckfertig-skalieren.html">Kleine Fotos sicher auf 4K &amp; 300 DPI für den Druck skalieren</a></h3>
+        <p style="margin-bottom:0;color:var(--muted)">Warum Standard-Interpolation Kanten ausfranst und wie moderne KI-Super-Resolution saubere Druckdaten liefert.</p>
+      </article>
+    </div>
+
+    <h2>CLI Inspection Without Native Dependencies</h2>
+    <p>
+      Before running any upscaling job, inspect your source files locally using <code>bin/check-dpi.mjs</code> (parses PNG <code>IHDR</code>, JPEG <code>SOF0/SOF2</code>, and WebP <code>VP8/VP8L/VP8X</code> headers directly):
+    </p>
+    <pre><code>node bin/check-dpi.mjs ./product-shot.jpg --target-width-in=16 --dpi=300</code></pre>
+    <p>
+      When a file falls below your required print dimensions or shows heavy web JPEG compression (<code>&lt; 0.18 bytes/pixel</code>), test neural reconstruction with a browser-based workflow such as <a href="https://superresolution.online/">SuperResolution Online</a> (supports 2× to 16× scaling up to 8K and AI texture recovery with side-by-side verification).
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Published under the MIT License by SuperResolution-Online · Source tools &amp; live workflow reference at <a href="https://superresolution.online/">superresolution.online</a>.
+    </div>
+  </footer>
+
+  <script>
+    function updateCalc() {
+      const w = Math.max(64, Number(document.getElementById('w').value) || 1024);
+      const h = Math.max(64, Number(document.getElementById('h').value) || 1024);
+      const tw = Math.max(2, Number(document.getElementById('tw').value) || 16);
+      const dpi = Math.max(72, Number(document.getElementById('dpi').value) || 300);
+      const mp = ((w * h) / 1e6).toFixed(2);
+      const maxW = (w / dpi).toFixed(1);
+      const maxH = (h / dpi).toFixed(1);
+      const longEdge = Math.max(w, h);
+      const needPx = Math.round(tw * dpi);
+      const ratio = needPx / longEdge;
+      const rec = ratio <= 1 ? '1× (Already print-ready)' : ratio <= 2 ? '2× neural upscale' : ratio <= 4 ? '4× neural upscale' : '8× neural upscale';
+      document.getElementById('calc-out').innerHTML =
+        '<strong>Source:</strong> ' + w + ' × ' + h + ' px (' + mp + ' MP) · ' +
+        '<strong>Native size @ ' + dpi + ' DPI:</strong> ' + maxW + '&quot; × ' + maxH + '&quot;<br/>' +
+        '<strong>Target requirement:</strong> ' + needPx + ' px long edge · ' +
+        '<strong>Recommended step:</strong> ' + rec;
+    }
+    ['w', 'h', 'tw', 'dpi'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    updateCalc();
+  </script>
+</body>
+</html>
