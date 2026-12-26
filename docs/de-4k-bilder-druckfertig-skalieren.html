@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4K-Bilder druckfertig skalieren ohne Qualitätsverlust — Technischer Leitfaden</title>
+  <meta name="description" content="Warum klassische bikubische Skalierung bei 300-DPI-Drucken versagt und wie moderne KI-Super-Resolution kleine Fotos sauber auf 4K vergrößert." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://superresolution-online.github.io/image-dpi-and-upscaling-guide/de-4k-bilder-druckfertig-skalieren.html" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./">Image DPI &amp; Upscaling Guide</a>
+      <nav>
+        <a href="./">Calculator</a>
+        <a href="./4k-upscaling-and-print-dpi.html">4K &amp; Print DPI</a>
+        <a href="./fixing-ai-image-plastic-skin.html">EN</a>
+        <a href="./es-quitar-aspecto-plastico-ia.html">ES</a>
+        <a class="active" href="./de-4k-bilder-druckfertig-skalieren.html">DE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">Deutsch · Druckvorstufe &amp; 4K</span>
+    <h1>Kleine Produkt- und Porträtfotos sauber auf 4K &amp; 300 DPI skalieren</h1>
+    <p class="lead">
+      Wer ein 1080p-Webbild einfach im Grafikprogramm auf Postergröße hochrechnet, vergrößert vor allem JPEG-Artefakte und weiche Kanten. Mit korrekter Pixelbudget-Prüfung und neuronaler Super-Resolution bleiben Details gestochen scharf.
+    </p>
+
+    <h2>Warum 300 DPI allein nicht über die Druckqualität entscheiden</h2>
+    <p>
+      Die reine DPI-Angabe in den Datei-Metadaten erzeugt keine neuen Bildinformationen. Entscheidend ist die absolute Pixelzahl: Für einen scharfen Druck im Format 40 × 50 cm (16 × 20 Zoll) bei 240–300 DPI werden rund <strong>3840 bis 4800 Pixel</strong> auf der langen Kante benötigt.
+    </p>
+
+    <div class="compare-grid">
+      <figure>
+        <img src="https://superresolution.online/samples/4k-upscaler-before.webp" alt="Niedrig aufgelöstes Ausgangsbild vor der 4K-KI-Skalierung" loading="lazy" />
+        <figcaption>Vorher: weiche Kanten und Kompressionsunschärfe in der Ausgangsdatei.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://superresolution.online/samples/4k-upscaler-after.webp" alt="Hochauflösendes 4K-Ergebnis nach neuronaler Bildvergrößerung" loading="lazy" />
+        <figcaption>Nachher: rekonstruierte Mikrostrukturen und saubere Kanten für 4K-Displays und Druckdaten.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Praxisnahe 3-Schritte-Prüfung vor dem Druck</h2>
+    <ol>
+      <li><strong>Auflösung &amp; Kompression messen:</strong> Mit <code>node bin/check-dpi.mjs bild.jpg --target-width-in=16 --dpi=300</code> sofort prüfen, ob ein 2×- oder 4×-Skalierungsfaktor erforderlich ist.</li>
+      <li><strong>Neuronale Rekonstruktion nutzen:</strong> Ein spezialisierter <a href="https://superresolution.online/de/tools/4k-upscaler/">4K Bilder Upscaler</a> entfernt Kompressionsrauschen und rekonstruiert feine Kanten ohne künstliche Überschärfungsränder.</li>
+      <li><strong>Verlustfrei als PNG speichern:</strong> Ergebnis bei 100-%-Ansicht prüfen und ohne erneute starke JPEG-Kompression an die Druckerei übergeben.</li>
+    </ol>
+
+    <p><a href="./">← Zurück zum DPI-Rechner</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      MIT Open-Source-Leitfaden · Referenz-Tool: <a href="https://superresolution.online/de/tools/4k-upscaler/">SuperResolution 4K Upscaler (DE)</a>.
+    </div>
+  </footer>
+</body>
+</html>
