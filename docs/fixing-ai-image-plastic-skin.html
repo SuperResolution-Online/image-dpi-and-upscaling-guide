@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixing Waxy, Plastic Skin in AI-Generated Portraits — Micro-Texture Recovery Guide</title>
+  <meta name="description" content="Why diffusion models create plastic-looking skin and over-smoothed lighting, plus a reproducible post-processing workflow to restore natural photographic texture." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://superresolution-online.github.io/image-dpi-and-upscaling-guide/fixing-ai-image-plastic-skin.html" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./">Image DPI &amp; Upscaling Guide</a>
+      <nav>
+        <a href="./">Calculator</a>
+        <a href="./4k-upscaling-and-print-dpi.html">4K &amp; Print DPI</a>
+        <a class="active" href="./fixing-ai-image-plastic-skin.html">AI Texture Recovery</a>
+        <a href="./es-quitar-aspecto-plastico-ia.html">ES</a>
+        <a href="./de-4k-bilder-druckfertig-skalieren.html">DE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">Portrait Realism &amp; Post-Production</span>
+    <h1>Fixing Waxy, Plastic Skin in AI-Generated Portraits Without Over-Sharpening</h1>
+    <p class="lead">
+      Modern diffusion models nail composition and studio lighting, yet still trigger the "uncanny valley" because latent decoders suppress fine high-frequency micro-contrast across skin pores, flyaway hair, and fabric weave.
+    </p>
+
+    <h2>Why AI Portraits Look Airbrushed</h2>
+    <p>
+      Variational autoencoders (VAEs) compress 8×8 pixel patches into latent vectors before reconstructing RGB output. That bottleneck naturally attenuates stochastic high-frequency signal—real human skin pores, subtle specular roll-off, and sensor luminance noise—producing uniform "porcelain" highlights that human eyes spot instantly.
+    </p>
+
+    <div class="compare-grid">
+      <figure>
+        <img src="https://superresolution.online/samples/ai-image-humanizer-before.webp" alt="AI-generated portrait with smooth waxy skin highlights before texture recovery" loading="lazy" />
+        <figcaption>Before: over-smoothed skin transitions and synthetic gloss typical of raw diffusion outputs.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://superresolution.online/samples/ai-image-humanizer-after.webp" alt="Natural camera-authentic portrait after AI image humanizer texture recovery" loading="lazy" />
+        <figcaption>After: restored skin pores, natural specular roll-off, and realistic photographic micro-grain.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Why Simple Noise Filters Don't Solve It</h2>
+    <p>
+      Adding uniform Gaussian noise in Photoshop overlays random dots across shadows and highlights alike, which looks like dusty static rather than optical skin texture. Authentic camera realism requires <strong>content-aware texture synthesis</strong> that matches skin geometry, hair direction, and depth-of-field falloff.
+    </p>
+
+    <h2>Recommended Recovery Workflow</h2>
+    <ul>
+      <li><strong>Step 1 — Preserve identity first:</strong> Keep facial landmarks, eye catchlights, and color balance intact instead of re-prompting from scratch.</li>
+      <li><strong>Step 2 — Run content-aware texture restoration:</strong> Process the raw render through an <a href="https://superresolution.online/tools/ai-image-humanizer/">AI image humanizer</a> calibrated to rebuild organic pores, fabric fibers, and lens-consistent micro-grain without altering facial identity.</li>
+      <li><strong>Step 3 — Verify at 100% crop before delivery:</strong> Check cheek highlights, collar edges, and background bokeh to confirm sharp subjects and natural out-of-focus falloff.</li>
+    </ul>
+
+    <p><a href="./4k-upscaling-and-print-dpi.html">← 4K Upscaling &amp; Print DPI</a> · <a href="./es-quitar-aspecto-plastico-ia.html">Versión en Español →</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      MIT Open-Source Handbook · Reference workflow: <a href="https://superresolution.online/tools/ai-image-humanizer/">SuperResolution AI Image Humanizer</a>.
+    </div>
+  </footer>
+</body>
+</html>
