@@ -1,0 +1,21 @@
+{
+  "name": "image-dpi-and-upscaling-guide",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & technical handbook for inspecting image resolution, print DPI readiness, compression density, and neural upscaling workflows.",
+  "type": "module",
+  "bin": {
+    "check-dpi": "./bin/check-dpi.mjs"
+  },
+  "scripts": {
+    "check": "node ./bin/check-dpi.mjs"
+  },
+  "keywords": [
+    "image-resolution",
+    "dpi-calculator",
+    "print-prep",
+    "4k-upscaling",
+    "super-resolution",
+    "photography-workflow"
+  ],
+  "license": "MIT"
+}
