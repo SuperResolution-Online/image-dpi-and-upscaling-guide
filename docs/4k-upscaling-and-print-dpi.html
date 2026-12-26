@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Naive Bicubic 4K Upscaling Fails — Print DPI &amp; Neural Super-Resolution Guide</title>
+  <meta name="description" content="Technical breakdown of bicubic interpolation vs neural 4K upscaling, JPEG bytes-per-pixel limits, and how to increase photo resolution cleanly for print." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://superresolution-online.github.io/image-dpi-and-upscaling-guide/4k-upscaling-and-print-dpi.html" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./">Image DPI &amp; Upscaling Guide</a>
+      <nav>
+        <a href="./">Calculator</a>
+        <a class="active" href="./4k-upscaling-and-print-dpi.html">4K &amp; Print DPI</a>
+        <a href="./fixing-ai-image-plastic-skin.html">AI Texture Recovery</a>
+        <a href="./es-quitar-aspecto-plastico-ia.html">ES</a>
+        <a href="./de-4k-bilder-druckfertig-skalieren.html">DE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">Print Prep &amp; 4K Engineering</span>
+    <h1>Why Naive Bicubic 4K Upscaling Fails — And How to Prepare Print-Ready Files</h1>
+    <p class="lead">
+      Changing a file's DPI metadata flag from 72 to 300 adds zero visual detail. True print sharpness depends on total pixel count, source compression density, and how missing high-frequency edges are reconstructed.
+    </p>
+
+    <h2>1. The Pixel Budget Reality Behind 300 DPI</h2>
+    <p>
+      A standard 1024 × 1024 px web or AI-generated image prints at only <strong>3.4 × 3.4 inches</strong> at 300 DPI. Stretching that same file to a 16-inch framed print requires <strong>4800 pixels</strong> on the long edge—roughly a <strong>4× linear upscale</strong> (16× total pixel count).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Print Format</th>
+          <th>Viewing Distance</th>
+          <th>Target DPI</th>
+          <th>Required Pixel Dimensions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>5" × 7" Photo Card</td><td>12–18 in</td><td>300 DPI</td><td>1500 × 2100 px</td></tr>
+        <tr><td>8" × 10" Portrait Frame</td><td>18–24 in</td><td>300 DPI</td><td>2400 × 3000 px</td></tr>
+        <tr><td>16" × 20" Wall Poster</td><td>24–36 in</td><td>240–300 DPI</td><td>3840 × 4800 px</td></tr>
+        <tr><td>24" × 36" Canvas</td><td>48+ in</td><td>150–200 DPI</td><td>3600 × 5400 px</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Why Bicubic &amp; Lanczos Resizing Break Down Beyond 1.5×</h2>
+    <p>
+      Classical interpolation kernels compute weighted averages of neighboring pixels. Beyond 1.5× magnification, two defects appear immediately: diagonal edges turn into blurry stair-step ramps, and existing 8×8 JPEG quantization blocks get magnified into visible checkerboard smudges. Adding an Unsharp Mask afterward only wraps white halos around soft edges.
+    </p>
+
+    <div class="compare-grid">
+      <figure>
+        <img src="https://superresolution.online/samples/4k-upscaler-before.webp" alt="Low-resolution compressed source image before 4K neural upscaling" loading="lazy" />
+        <figcaption>Before: soft fine textures and compression blur on a low-resolution source image.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://superresolution.online/samples/4k-upscaler-after.webp" alt="4K neural upscaled output showing crisp edges and reconstructed surface texture" loading="lazy" />
+        <figcaption>After: 4K neural reconstruction restoring crisp edges and micro-surface detail without sharpening halos.</figcaption>
+      </figure>
+    </div>
+
+    <h2>3. Practical 3-Step Print-Prep Pipeline</h2>
+    <ol>
+      <li><strong>Audit source pixels &amp; compression first:</strong> Run <code>node bin/check-dpi.mjs your-photo.jpg --target-width-in=16 --dpi=300</code> to verify whether your source is under-sampled or heavily JPEG-compressed (<code>&lt; 0.18 bytes/px</code>).</li>
+      <li><strong>Denoise and reconstruct in one neural pass:</strong> Instead of chaining multiple destructive JPEG resaves, use a dedicated <a href="https://superresolution.online/tools/4k-upscaler/">4K image upscaler</a> to remove compression artifacts while synthesizing crisp 4K/8K edges.</li>
+      <li><strong>Export lossless PNG for print labs:</strong> When you need to <a href="https://superresolution.online/tools/increase-photo-resolution/">increase photo resolution</a> for archival printing or e-commerce zoom, always export an uncompressed PNG or high-quality 95%+ JPEG after inspecting 100% crop detail.</li>
+    </ol>
+
+    <p><a href="./">← Back to Interactive DPI Calculator</a> · Next: <a href="./fixing-ai-image-plastic-skin.html">Fixing Plastic Skin in AI Portraits →</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      MIT Open-Source Handbook · Reference tool: <a href="https://superresolution.online/tools/4k-upscaler/">SuperResolution 4K Upscaler</a>.
+    </div>
+  </footer>
+</body>
+</html>
