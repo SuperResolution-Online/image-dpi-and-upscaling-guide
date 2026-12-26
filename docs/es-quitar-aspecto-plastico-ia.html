@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cómo eliminar el aspecto plástico de imágenes generadas con IA — Guía Técnica</title>
+  <meta name="description" content="Guía práctica de postproducción para recuperar textura real de piel, grano fotográfico y detalle fino en retratos generados por inteligencia artificial." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://superresolution-online.github.io/image-dpi-and-upscaling-guide/es-quitar-aspecto-plastico-ia.html" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./">Image DPI &amp; Upscaling Guide</a>
+      <nav>
+        <a href="./">Calculator</a>
+        <a href="./4k-upscaling-and-print-dpi.html">4K &amp; Print DPI</a>
+        <a href="./fixing-ai-image-plastic-skin.html">EN</a>
+        <a class="active" href="./es-quitar-aspecto-plastico-ia.html">ES</a>
+        <a href="./de-4k-bilder-druckfertig-skalieren.html">DE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">Español · Postproducción Fotográfica</span>
+    <h1>Cómo eliminar el aspecto plástico de imágenes generadas con IA</h1>
+    <p class="lead">
+      Los modelos de difusión actuales generan composiciones impecables, pero suelen dejar la piel demasiado lisa y con brillos artificiales. Aquí tienes el proceso técnico para devolverles textura real de cámara sin perder la identidad del retrato.
+    </p>
+
+    <h2>Por qué las fotos de IA se ven enceradas o artificiales</h2>
+    <p>
+      Durante la decodificación en espacio latente, las microfrecuencias de alta frecuencia —como poros de la piel, pequeños cabellos sueltos y la trama de los tejidos— se suavizan automáticamente. Añadir ruido uniforme en un editor clásico no arregla el problema porque ensucia por igual el fondo desenfocado y las zonas nítidas.
+    </p>
+
+    <div class="compare-grid">
+      <figure>
+        <img src="https://superresolution.online/samples/ai-image-humanizer-before.webp" alt="Retrato IA antes de recuperar textura natural de piel" loading="lazy" />
+        <figcaption>Antes: piel excesivamente suavizada con aspecto sintético tras la generación inicial.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://superresolution.online/samples/ai-image-humanizer-after.webp" alt="Retrato realista después de restaurar poros y grano natural de cámara" loading="lazy" />
+        <figcaption>Después: microtextura natural, brillos equilibrados y acabado realista listo para publicar o imprimir.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Flujo recomendado en 3 pasos</h2>
+    <ol>
+      <li><strong>Verifica primero la resolución real:</strong> Comprueba con nuestra CLI (<code>node bin/check-dpi.mjs</code>) que el archivo tiene suficientes píxeles para tu formato final.</li>
+      <li><strong>Reconstruye microtextura consciente del contenido:</strong> Procesa la imagen con una herramienta especializada para <a href="https://superresolution.online/es/tools/make-ai-photo-look-real/">hacer que una foto IA parezca real</a>, recuperando poros, fibras y grano fotográfico sin deformar el rostro.</li>
+      <li><strong>Exporta en PNG sin pérdidas:</strong> Revisa al 100% zonas críticas como pómulos, ojos y cuello antes de exportar para web o imprenta.</li>
+    </ol>
+
+    <p><a href="./">← Volver a la calculadora DPI</a> · <a href="./de-4k-bilder-druckfertig-skalieren.html">Deutsche Version →</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Guía abierta MIT · Herramienta de referencia: <a href="https://superresolution.online/es/tools/make-ai-photo-look-real/">SuperResolution (ES)</a>.
+    </div>
+  </footer>
+</body>
+</html>
